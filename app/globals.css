@@ -1,0 +1,154 @@
+/* Styles for the app. The design is for a phone screen first. */
+
+:root {
+  --bg: #f6efe3;
+  --ink: #3b2a1a;
+  --muted: #8a7560;
+  --accent: #d9622b;
+  --card-back: #2f5d50;
+  --card-front: #fffaf2;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.page {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 20px 16px 48px;
+}
+
+h1 { margin: 0 0 8px; text-align: center; font-size: 1.8rem; }
+h2 { font-size: 1.1rem; margin: 32px 0 8px; }
+.muted { color: var(--muted); font-size: 0.9rem; }
+.center { text-align: center; }
+
+/* Lunch / Dinner switch */
+.toggle {
+  display: flex;
+  background: #e8dcc8;
+  border-radius: 999px;
+  padding: 4px;
+  margin: 12px 0 4px;
+}
+.toggle button {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 10px;
+  border-radius: 999px;
+  font-size: 1rem;
+  color: var(--ink);
+}
+.toggle button.active { background: var(--accent); color: white; font-weight: 600; }
+
+/* The three cards */
+.table {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin: 24px 0 16px;
+}
+.card-slot {
+  flex: 1;
+  max-width: 140px;
+  aspect-ratio: 2 / 3;
+  perspective: 800px;
+  touch-action: pan-y; /* Let the page scroll up and down, but not left and right. */
+  cursor: pointer;
+  user-select: none;
+}
+.card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s;
+  transform-style: preserve-3d;
+  animation: deal 0.35s ease-out;
+}
+.card.flipped { transform: rotateY(180deg); }
+.card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+.card-back {
+  background: repeating-linear-gradient(45deg, var(--card-back), var(--card-back) 10px, #386c5e 10px, #386c5e 20px);
+  color: #f6efe3;
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+.card-front {
+  background: var(--card-front);
+  transform: rotateY(180deg);
+  text-align: center;
+  border: 2px solid var(--accent);
+}
+.dish-name { font-weight: 700; font-size: 1rem; }
+.dish-category { color: var(--muted); font-size: 0.8rem; margin-top: 6px; }
+.dish-note { color: var(--accent); font-size: 0.7rem; margin-top: 8px; }
+
+@keyframes deal {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Buttons */
+.button {
+  border: 2px solid var(--ink);
+  background: white;
+  color: var(--ink);
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.button.primary { background: var(--accent); border-color: var(--accent); color: white; font-weight: 600; }
+.button.small { padding: 4px 10px; font-size: 0.85rem; border-radius: 8px; }
+.actions { display: flex; flex-direction: column; gap: 8px; }
+
+.banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #e3f1e8;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-top: 16px;
+}
+
+.recent-list { list-style: none; padding: 0; margin: 0; }
+.recent-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #e3d6c2;
+}
+
+.add-form { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+.add-form label { display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; }
+.add-form label.checkbox { flex-direction: row; align-items: center; gap: 8px; }
+.add-form input,
+.add-form select {
+  padding: 10px;
+  font-size: 1rem;
+  border: 1px solid #cdbca3;
+  border-radius: 8px;
+  background: white;
+}
+section { margin-top: 24px; }
