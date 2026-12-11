@@ -99,7 +99,7 @@ h2 { font-size: 1.1rem; margin: 32px 0 8px; }
   border: 2px solid var(--accent);
 }
 .dish-name { font-weight: 700; font-size: 1rem; }
-.dish-category { color: var(--muted); font-size: 0.8rem; margin-top: 6px; text-transform: capitalize; }
+.dish-category { color: var(--muted); font-size: 0.8rem; margin-top: 6px; }
 .dish-note { color: var(--accent); font-size: 0.7rem; margin-top: 8px; }
 
 @keyframes deal {

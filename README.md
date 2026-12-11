@@ -25,7 +25,7 @@ It is for a phone. Two people use it, so there is no login.
 | --- | --- |
 | `lib/picker.js` | The rules. Pure functions, no data access. |
 | `lib/store.js` | Reads and writes data. Now it uses the browser (localStorage). Later we change only this file to use a cloud database. |
-| `lib/seed.js` | Sample dishes. Replace these with the family list. |
+| `lib/seed.js` | The family dish list, plus a few suggestions. |
 | `app/page.js` | The main page and its state. |
 | `components/` | The card, the add-dish form and the recent list. |
 | `supabase/schema.sql` | Tables for later, when we move to Supabase. |
@@ -42,4 +42,3 @@ npm test        # run the tests for the rules
 ## Not done yet
 
 - Cloud database. Now each phone keeps its own data. When we pick a database (Supabase is the plan), only `lib/store.js` changes.
-- The real dish list.
